@@ -1,0 +1,51 @@
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "wheel",
+    "Cython>=3.0",
+    "numpy>=2.0",
+    "ziglang==0.17.1",
+    "lagobind",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pure-zig"
+version = "0.1.0"
+description = "Pure Zig API auto-bridged to Python via lagobind."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.lagobind]
+zig-api-file = "src/zig/pure_zig.zig"
+zig-abi-file = "src/zig/c_pure_zig.zig"
+header-out = "src/pure_zig/cython/pure_zig.h"
+pxd-out = "src/pure_zig/cython/pure_zig.pxd"
+header-guard = "PURE_ZIG_H"
+header-include = "pure_zig.h"
+constant-prefix = "PURE_"
+type-prefix = "C"
+fn-prefix = "pure_zig_"
+constants-out = "src/pure_zig/_abi_constants.py"
+
+zig-build-step = "python-library"
+zig-static-build-step = "python-static-library"
+lib-name = "c_pure_zig"
+link-mode = "dynamic"
+optimize = "ReleaseFast"
+strip = true
+package-lib-dir = "src/pure_zig/cython"
+
+[[tool.lagobind.extensions]]
+name = "pure_zig.cython.pure_zig"
+sources = ["src/pure_zig/cython/pure_zig.py"]
+include-dirs = ["src", "src/pure_zig/cython", "src/zig"]
+use-numpy = true
+annotate = false
+extra-compile-args-unix = ["-O3"]
+extra-compile-args-windows = ["/O2"]

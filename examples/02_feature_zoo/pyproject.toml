@@ -1,0 +1,56 @@
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "wheel",
+    "Cython>=3.0",
+    "numpy>=2.0",
+    "ziglang==0.17.1",
+    "lagobind",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feature-zoo"
+version = "0.1.0"
+description = "Comprehensive feature zoo example for lagobind."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.lagobind]
+zig-abi-file = "src/zig/c_zoo.zig"
+header-out = "src/feature_zoo/cython/zoo.h"
+pxd-out = "src/feature_zoo/cython/zoo.pxd"
+header-guard = "ZOO_H"
+header-include = "zoo.h"
+constant-prefix = "ZOO_"
+type-prefix = "Z"
+type-aliases = { Real = "double" }
+license-banner = [
+    "feature-zoo: Lagobind Feature Zoo Example",
+    "Licensed under the MIT License",
+]
+constants-out = "src/feature_zoo/_abi_constants.py"
+layout-test-c-out = "src/zig/c_abi_layout.c"
+layout-test-fn = "zooTestAbiLayout"
+
+zig-build-step = "python-library"
+zig-static-build-step = "python-static-library"
+lib-name = "c_zoo"
+link-mode = "dynamic"
+optimize = "ReleaseFast"
+strip = true
+package-lib-dir = "src/feature_zoo/cython"
+
+[[tool.lagobind.extensions]]
+name = "feature_zoo.cython.zoo"
+sources = ["src/feature_zoo/cython/zoo.py"]
+include-dirs = ["src", "src/feature_zoo/cython", "src/zig"]
+use-numpy = true
+annotate = false
+extra-compile-args-unix = ["-O3"]
+extra-compile-args-windows = ["/O2"]

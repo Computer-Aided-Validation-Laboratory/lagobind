@@ -1,0 +1,11 @@
+.{
+    .name = .feature_zoo,
+    .version = "0.1.0",
+    .fingerprint = 0xdb227a861f0bcb9b,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

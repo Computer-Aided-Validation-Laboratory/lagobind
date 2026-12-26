@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lagobind"
+version = "2026.12.0"
+description = "Python bindings to Zig via Cython, for rabbits."
+authors = [
+    { name = "scepticalrabbit (Lloyd Fletcher)", email = "thescepticalrabbit@gmail.com" },
+]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "setuptools>=61.0",
+    "Cython>=3.0",
+    "ziglang>=0.17.1",
+]
+
+[project.urls]
+"Repository" = "https://github.com/Computer-Aided-Validation-Laboratory/lagobind"
+
+[project.scripts]
+lagobind = "lagobind.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "numpy>=2.0",
+    "pyright",
+    "pytest>=8.0",
+    "ruff",
+    "wheel",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lagobind = [
+    "templates/**/*",
+    "templates/**/.gitignore",
+]
+
+[tool.ruff]
+line-length = 80
+target-version = "py311"
+extend-exclude = ["src/lagobind/templates"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+include = ["src", "tests"]
+exclude = ["src/lagobind/templates"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests that compile Zig and Cython extensions",
+]

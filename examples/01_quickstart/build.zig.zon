@@ -1,0 +1,11 @@
+.{
+    .name = .quickstart,
+    .version = "0.1.0",
+    .fingerprint = 0xea7b0a9ce27315a,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
