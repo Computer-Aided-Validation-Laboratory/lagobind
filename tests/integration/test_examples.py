@@ -32,7 +32,9 @@ def _run(
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("example", ["01_quickstart", "02_feature_zoo"])
+@pytest.mark.parametrize(
+    "example", ["01_quickstart", "02_feature_zoo", "03_pure_zig"]
+)
 @pytest.mark.parametrize("link_mode", ["dynamic", "static"])
 def test_example_build_and_pytest(
     example: str,

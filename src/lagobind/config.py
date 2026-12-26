@@ -54,6 +54,8 @@ class LagobindConfig:
 
     project_root: Path
     zig_abi_file: Path
+    zig_api_file: Path | None
+    fn_prefix: str
     header_out: Path
     pxd_out: Path
     header_guard: str
@@ -82,6 +84,8 @@ class LagobindConfig:
 _ALLOWED_TOP_KEYS = frozenset(
     {
         "zig-abi-file",
+        "zig-api-file",
+        "fn-prefix",
         "header-out",
         "pxd-out",
         "header-guard",
@@ -351,6 +355,17 @@ def load_config(
     pxd_out = _resolve_path(root, pxd_rel)
     zig_abi_file = _resolve_path(root, zig_abi_rel)
 
+    zig_api_rel = _optional_str(cfg, "zig-api-file")
+    zig_api_file = _resolve_path(root, zig_api_rel) if zig_api_rel else None
+
+    default_fn_prefix = f"{header_out.stem}_" if zig_api_file else ""
+    fn_prefix = (
+        _optional_str(
+            cfg, "fn-prefix", default_fn_prefix, allow_empty=True
+        )
+        or ""
+    )
+
     header_guard = (
         _optional_str(cfg, "header-guard")
         or _derive_header_guard(header_out)
@@ -437,6 +452,8 @@ def load_config(
     return LagobindConfig(
         project_root=root,
         zig_abi_file=zig_abi_file,
+        zig_api_file=zig_api_file,
+        fn_prefix=fn_prefix,
         header_out=header_out,
         pxd_out=pxd_out,
         header_guard=header_guard,

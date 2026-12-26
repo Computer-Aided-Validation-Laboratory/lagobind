@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from lagobind.config import LagobindConfig
+from lagobind.reflect import generate_c_abi_zig, reflect_zig_api
 
 
 class CodegenError(ValueError):
@@ -663,13 +664,25 @@ def _render_layout_test_c(
 
 
 def render_abi(config: LagobindConfig) -> dict[Path, str]:
-    """Parse config.zig_abi_file and render all configured output files."""
-    if not config.zig_abi_file.is_file():
-        raise CodegenError(
-            f"Zig ABI source file not found: {config.zig_abi_file}"
+    """Parse config.zig_abi_file (or reflect zig_api_file) and render outputs."""
+    outputs: dict[Path, str] = {}
+    if config.zig_api_file is not None:
+        reflected = reflect_zig_api(config.zig_api_file)
+        source = generate_c_abi_zig(
+            reflected,
+            api_file=config.zig_api_file,
+            abi_file=config.zig_abi_file,
+            type_prefix=config.type_prefix,
+            fn_prefix=config.fn_prefix,
+            constant_prefix=config.constant_prefix,
         )
-
-    source = config.zig_abi_file.read_text(encoding="utf-8")
+        outputs[config.zig_abi_file] = source
+    else:
+        if not config.zig_abi_file.is_file():
+            raise CodegenError(
+                f"Zig ABI source file not found: {config.zig_abi_file}"
+            )
+        source = config.zig_abi_file.read_text(encoding="utf-8")
     parsed = parse_zig_abi(
         source,
         constant_prefix=config.constant_prefix,
@@ -813,10 +826,8 @@ def render_abi(config: LagobindConfig) -> dict[Path, str]:
     else:
         pxd_parts.append("    pass\n")
 
-    outputs: dict[Path, str] = {
-        config.header_out: "".join(h_parts),
-        config.pxd_out: "".join(pxd_parts),
-    }
+    outputs[config.header_out] = "".join(h_parts)
+    outputs[config.pxd_out] = "".join(pxd_parts)
 
     if config.constants_out is not None:
         outputs[config.constants_out] = _render_python_constants(
