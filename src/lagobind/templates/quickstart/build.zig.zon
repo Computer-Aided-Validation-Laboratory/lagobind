@@ -1,0 +1,11 @@
+.{
+    .name = .__ZON_NAME__,
+    .version = "0.1.0",
+    .fingerprint = __ZIG_FINGERPRINT__,
+    .minimum_zig_version = "__MIN_ZIG_VERSION__",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
