@@ -1,3 +1,39 @@
+#---------------------------------------------------------------------------------------
+# Lagobind: Ignores
+
+# Zig
+*.so
+*.a
+*.o
+*.out
+build/
+file-out/
+.zig-cache/
+zig-out/
+zig-pkg/
+out/
+bin/
+
+# General
+refs/
+note/
+notes/
+plans/
+plan/
+
+.antigravitycli/
+.venv/
+uv.lock
+
+# Windows :(
+*.dll
+*.pdb
+*.lib
+
+# Cython
+*.html
+
+#---------------------------------------------------------------------------------------
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
