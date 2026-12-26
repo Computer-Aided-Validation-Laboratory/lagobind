@@ -285,7 +285,6 @@ def reflect_zig_api(api_file: Path) -> ReflectedApi:
         cmd = [
             *select_zig_runner(),
             "run",
-            "-lc",
             "--dep",
             "api",
             f"-Mroot={reflector_path}",
@@ -297,7 +296,7 @@ def reflect_zig_api(api_file: Path) -> ReflectedApi:
                 capture_output=True,
                 text=True,
                 check=True,
-                timeout=60,
+                timeout=180,
             )
         except subprocess.CalledProcessError as exc:
             raise ReflectError(
