@@ -1,0 +1,48 @@
+[project]
+name = "Lagobind"
+summary = "Python toolkit generating C headers and pure-Python-mode Cython bindings from Zig C-ABI libraries. Primary objectives: correctness, robustness, generality, and maintainability (runtime performance is secondary)."
+docs = ["README.md", "dev/README.md"]
+
+[[commands]]
+title = "Fast unit & static checks (no Zig required)"
+commands = [
+    ".venv/bin/pytest -m \"not integration\"",
+    ".venv/bin/ruff check src tests",
+    ".venv/bin/pyright",
+]
+
+[[commands]]
+title = "Full Zig + Cython integration tests"
+commands = [
+    ".venv/bin/pytest -m integration",
+]
+
+[[rules]]
+id = "LB-001"
+priority = "mandatory"
+instruction = "Prioritise correctness, robustness, generality, and maintainability over runtime performance; solve the general binding problem rather than adding brittle hacks or special cases tied to individual downstream projects."
+compact = "Prioritise correctness, robustness, generality, and maintainability over performance; no project-specific hacks."
+
+[[rules]]
+id = "LB-002"
+priority = "mandatory"
+instruction = "Use structured parsing and semantic analysis rather than fragile text matching, incidental formatting, declaration order, or naming patterns; support valid variations including nested types, aliases, qualifiers, pointers, and declaration dependencies."
+compact = "Use structured parsing/semantics, not fragile text matching; handle nested types, aliases, qualifiers, pointers, and dependencies."
+
+[[rules]]
+id = "LB-003"
+priority = "mandatory"
+instruction = "Keep generated C headers and Cython `.pxd`/`.py` output deterministic, reproducible, and free of machine-specific paths or incidental filesystem ordering; fix defects at their root cause in the generator rather than patching generated output."
+compact = "Keep generated C/Cython output deterministic and machine-independent; fix generator root causes, never patch output."
+
+[[rules]]
+id = "LB-004"
+priority = "mandatory"
+instruction = "Keep parsing, semantic analysis, type mapping, and code generation logically separate without unnecessary abstraction; apply target language/ABI conventions to generated Zig/C/Cython code rather than Python-only rules."
+compact = "Separate parsing, semantics, type mapping, and codegen; apply target C/Cython/Zig ABI conventions to generated code."
+
+[[rules]]
+id = "LB-005"
+priority = "mandatory"
+instruction = "Test the general class of inputs (valid, boundary, malformed, unsupported) and verify the full Zig -> Cython -> Python compile, import, and execute pipeline (including widths, signedness, layout, ownership, and error propagation); compilation alone is not proof of correctness."
+compact = "Test valid/boundary/malformed/unsupported inputs and full Zig->Cython->Python compile+run+error pipeline; compilation alone is insufficient."
